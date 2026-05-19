@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MDShop — المتجر الرقمي المتكامل</title>
+  <meta name="description" content="اكتشف أقوى حزم الذكاء الاصطناعي، الكتب الإلكترونية PDF، والمنتجات الرقمية الحصرية.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="bg-video-wrap">
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="back.mp4" type="video/mp4">
+  </video>
+</div>
+
+<header id="top-bar">
+  <div class="container inner">
+    <a id="logo-wrap" onclick="navigateTo('home')">
+      <img src="logo.png" alt="MDShop" onerror="this.style.display='none'">
+      <span class="brand">MDShop</span>
+    </a>
+
+    <div id="search-wrap">
+      <i class="fas fa-search" id="search-icon"></i>
+      <input type="text" id="search-input" placeholder="ابحث عن منتج رقمي...">
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-theme" title="تبديل الوضع">
+        <i class="fas fa-sun" id="theme-icon"></i>
+      </button>
+      <button class="icon-btn" id="btn-cart" title="السلة">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="page active" id="page-home">
+    <div class="container">
+      <div id="hero">
+        <h1 id="hero-title">أقوى المنتجات الرقمية الحصرية</h1>
+        <p id="hero-sub">اكتشف حزم هندسة الأوامر (Prompt Engineering)، الكتب الإلكترونية والحلول البرمجية المميزة.</p>
+      </div>
+
+      <div id="cat-pills"></div>
+
+      <div class="section-header">
+        <h2 class="gradient-text" id="featured-label">المنتجات المميزة</h2>
+        <span class="see-all" onclick="navigateTo('categories')">عرض الكل ←</span>
+      </div>
+
+      <div id="products-grid">
+        <div class="product-card" style="pointer-events:none">
+          <div class="card-img-wrap skeleton" style="aspect-ratio:4/3"></div>
+          <div class="card-body" style="gap:10px">
+            <div class="skeleton" style="height:14px;border-radius:6px;width:80%"></div>
+            <div class="skeleton" style="height:12px;border-radius:6px;width:50%"></div>
+            <div class="skeleton" style="height:36px;border-radius:8px"></div>
+          </div>
+        </div>
+        <div class="product-card" style="pointer-events:none">
+          <div class="card-img-wrap skeleton" style="aspect-ratio:4/3"></div>
+          <div class="card-body" style="gap:10px">
+            <div class="skeleton" style="height:14px;border-radius:6px;width:70%"></div>
+            <div class="skeleton" style="height:12px;border-radius:6px;width:45%"></div>
+            <div class="skeleton" style="height:36px;border-radius:8px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-bar">
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-btn fb" title="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-btn ig" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/" target="_blank" rel="noopener" class="social-btn wa" title="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+
+      <div style="text-align:center;padding-bottom:12px">
+        <a href="admin.html" class="admin-link"><i class="fas fa-lock"></i> لوحة تحكم المسؤول</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-categories">
+    <div class="container">
+      <div class="page-header">
+        <h1>التصنيفات</h1>
+        <p>تصفح المنتجات حسب التخصص</p>
+      </div>
+      <div id="cat-grid"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-favorites">
+    <div class="container">
+      <div class="page-header">
+        <h1>قائمتي المفضلة</h1>
+        <p>المنتجات التي قمت بحفظها للعودة إليها لاحقاً</p>
+      </div>
+      <div id="fav-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-cart">
+    <div class="container" style="padding-top:40px;text-align:center">
+      <i class="fas fa-shopping-bag" style="font-size:3rem;color:var(--text-dim);margin-bottom:16px;display:block"></i>
+      <p style="color:var(--text-muted);margin-bottom:20px">عرض وإدارة المنتجات المضافة في سلتك</p>
+      <button class="btn btn-primary" onclick="openCartModal()"><i class="fas fa-shopping-bag"></i> فتح عربة التسوق</button>
+    </div>
+  </section>
+
+  <section class="page" id="page-settings">
+    <div class="container">
+      <div class="page-header">
+        <h1>الإعدادات</h1>
+        <p>تخصيص تجربة التصفح الخاصة بك</p>
+      </div>
+
+      <div class="settings-section">
+        <h3>المظهر</h3>
+        <div class="setting-row">
+          <div class="setting-row-label">
+            <strong>الوضع المظلم (Dark Mode)</strong>
+            <span>التبديل بين المظهر الليلي والمظهر المضيء</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="theme-toggle-setting" checked>
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>اللغة</h3>
+        <div class="setting-row">
+          <div class="setting-row-label">
+            <strong>لغة العرض</strong>
+            <span>اختر لغتك المفضلة لواجهة المتجر</span>
+          </div>
+          <div class="lang-btns">
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn active" data-lang="ar">عربي</button>
+            <button class="lang-btn" data-lang="fr">FR</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>حول المتجر</h3>
+        <div class="setting-row">
+          <div class="setting-row-label">
+            <strong>MDShop</strong>
+            <span>متجر رقمي متكامل لبيع الأدوات والحلول الذكية</span>
+          </div>
+          <span style="font-size:0.8rem;color:var(--text-dim)">v3.0</span>
+        </div>
+        <div class="setting-row">
+          <div class="setting-row-label">
+            <strong>إدارة المتجر</strong>
+            <span>لوحة التحكم الخاصة بإضافة المنتجات واستقبال الطلبات</span>
+          </div>
+          <a href="admin.html" class="btn btn-outline" style="font-size:0.8rem;padding:7px 14px">
+            <i class="fas fa-lock"></i> فتح اللوحة
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav id="bottom-nav">
+  <button class="nav-item active" data-page="home">
+    <i class="fas fa-home"></i>
+    <span class="nav-label">الرئيسية</span>
+  </button>
+  <button class="nav-item" data-page="categories">
+    <i class="fas fa-th-large"></i>
+    <span class="nav-label">التصنيفات</span>
+  </button>
+  <button class="nav-item" data-page="favorites">
+    <i class="far fa-heart"></i>
+    <span class="nav-label">المفضلة</span>
+  </button>
+  <button class="nav-item" data-page="cart">
+    <i class="fas fa-shopping-bag"></i>
+    <span class="nav-label" id="cart-nav-badge">السلة</span>
+  </button>
+  <button class="nav-item" data-page="settings">
+    <i class="fas fa-sliders-h"></i>
+    <span class="nav-label">الإعدادات</span>
+  </button>
+</nav>
+
+<div class="modal-overlay" id="product-modal">
+  <div class="modal-box">
+    <button class="modal-close" data-close="product-modal"><i class="fas fa-times"></i></button>
+    <div id="pm-body"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="order-modal">
+  <div class="modal-box" style="padding:28px 26px 26px;max-width:480px">
+    <button class="modal-close" data-close="order-modal"><i class="fas fa-times"></i></button>
+    <div id="order-box"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cart-modal">
+  <div class="modal-box" style="padding:24px;max-width:520px">
+    <button class="modal-close" data-close="cart-modal"><i class="fas fa-times"></i></button>
+    <div class="modal-title" style="margin-bottom:18px">🛒 عربة التسوق الخاصة بك</div>
+    <div id="cart-items-wrap" class="cart-items"></div>
+    <div class="cart-total-row">
+      <span class="cart-total-label">إجمالي المبلغ:</span>
+      <span class="cart-total-val" id="cart-total-val">0 DA</span>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-outline" style="flex:1;justify-content:center" data-close="cart-modal">مواصلة التسوق</button>
+      <button class="btn btn-primary" id="btn-cart-order" style="flex:1;justify-content:center"><i class="fas fa-bolt"></i> اطلب الآن</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap"></div>
+
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
