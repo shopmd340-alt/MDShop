@@ -717,8 +717,8 @@ window.submitOrder = async function() {
 
     // 2. ═══ إرسال البيانات إلى بوت تيليجرام ═══
     // ⚠️ قم باستبدال القيم أدناه بالتوكن والايدي الخاصين ببوتك ⚠️
-    const TELEGRAM_BOT_TOKEN = "7844729808:AAHo63qnseNesZNtprvMm3d1R51yyrqAEvI"; 
-    const TELEGRAM_CHAT_ID = "7773047224";     
+    const TELEGRAM_BOT_TOKEN = "8598188641:AAGmNQdtSIp8tujG5hzzVZYefChJWIWEHFg"; 
+    const TELEGRAM_CHAT_ID = "1813066219";     
 
     let message = `<b>🔔 طلب جديد في المتجر!</b>\n\n`;
     message += `👤 <b>الاسم الكامل:</b> ${order.name}\n`;
